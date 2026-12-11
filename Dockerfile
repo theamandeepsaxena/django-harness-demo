@@ -6,6 +6,13 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
+COPY certs/proxy-root-ca.crt /usr/local/share/ca-certificates/proxy-root-ca.crt
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && update-ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 
 RUN python -m pip install --no-cache-dir -r requirements.txt
