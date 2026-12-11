@@ -1,24 +1,20 @@
 
-FROM python:3.14.6
+FROM python:3.14.6-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
 
-COPY certs/proxy-root-ca.crt /usr/local/share/ca-certificates/proxy-root-ca.crt
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && update-ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-
+# Install Python dependencies
 COPY requirements.txt .
-
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
+# Copy Django application
 COPY . .
 
+# Collect static files
 RUN python manage.py collectstatic --noinput
 
 EXPOSE 8000
