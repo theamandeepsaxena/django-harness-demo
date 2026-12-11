@@ -1,0 +1,12 @@
+.git
+.github
+.harness
+__pycache__
+*.pyc
+*.pyo
+.env
+.venv
+venv
+.pytest_cache
+.coverage
+reports
