@@ -7,9 +7,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install Python dependencies
+# Install dependencies from wheels downloaded by Harness
 COPY requirements.txt .
-RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY wheelhouse/ /wheelhouse/
+
+RUN python -m pip install \
+    --no-index \
+    --find-links=/wheelhouse \
+    -r requirements.txt
 
 # Copy Django application
 COPY . .
